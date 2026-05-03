@@ -1,26 +1,253 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* --- CORE PALETTE: Ink & Parchment --- */
+  --background: #0d0c0b;      /* Deep black-brown ink */
+  --foreground: #f4efe6;      /* Natural heavy-weight paper */
+  
+  /* --- SURFACES: Warm Charcoals (The "Leather" feel) --- */
+  --surface: #12100e;         
+  --surface-strong: #1a1713;  
+  --surface-soft: #24201b;    
+
+  /* --- BORDERS: Desaturated Bronze --- */
+  --border: #26211c;          
+  --border-soft: #383129;     
+
+  /* --- TEXT STATES --- */
+  --muted: #827668;           /* Pencil/Graphite */
+  --secondary: #b9a994;       /* Stone/Aged paper */
+
+  /* --- ACCENTS --- */
+  --accent: #ebb96a;          /* Brass/Gold hardware */
+  --accent-soft: rgba(235, 185, 106, 0.1);
+  --accent-hover: #d9ab62;
+  --accent-foreground: #1c160d;
+  --accent-cool: #a59cff;     /* Technical Blueprint Violet */
+
+  /* --- CARD ARCHITECTURE (High-Fidelity) --- */
+  --card-hero-shell: rgba(16, 14, 12, 0.34);
+  --card-hero-ring: rgba(244, 239, 230, 0.12);
+  --card-hero-main-glow: linear-gradient(
+    180deg,
+    rgba(244, 239, 230, 0.07),
+    rgba(244, 239, 230, 0.018) 42%,
+    transparent
+  );
+  --card-hero-side: rgba(15, 13, 12, 0.18);
+  --card-hero-side-glow: linear-gradient(
+    180deg,
+    rgba(244, 239, 230, 0.05),
+    rgba(244, 239, 230, 0.015) 55%,
+    transparent 80%
+  );
+  --card-contact-glow: linear-gradient(
+    180deg,
+    rgba(235, 185, 106, 0.05),
+    transparent 72%
+  );
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-surface-soft: var(--surface-soft);
+  --color-muted: var(--muted);
+  --color-secondary: var(--secondary);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-cool: var(--accent-cool);
+  --color-accent-foreground: var(--accent-foreground);
+  
+  --font-sans: "Geist", "Inter", system-ui, sans-serif;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-mono: "Geist Mono", "IBM Plex Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* --- BASE STYLES --- */
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-soft) var(--background);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+
+  /* The "Precision" Grid */
+  background-image: 
+    radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Texture & Lighting Overlays */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.025; /* Subtle paper grain */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3%3Ffilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% -20%,
+    rgba(244, 239, 230, 0.025),
+    transparent 45%
+  );
+}
+
+/* --- COMPONENTS --- */
+
+/* The Asymmetric Margin (Place on your main container) */
+.notebook-margin {
+  border-left: 1px solid rgba(235, 185, 106, 0.15);
+  margin-left: 1.5rem;
+  padding-left: 2rem;
+}
+
+.card-panel {
+  background:
+    linear-gradient(180deg, rgba(244, 239, 230, 0.04), rgba(244, 239, 230, 0.012) 52%, transparent),
+    rgba(18, 16, 14, 0.14);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(244, 239, 230, 0.08);
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card-panel-strong {
+  background:
+    linear-gradient(180deg, rgba(244, 239, 230, 0.04), rgba(244, 239, 230, 0.012) 52%, transparent),
+    rgba(16, 14, 12, 0.16);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(244, 239, 230, 0.08);
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+}
+
+.card-hero,
+.card-hero-shell {
+  background: var(--card-hero-shell);
+  box-shadow: 0 0 0 1px var(--card-hero-ring);
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-hero::after,
+.card-hero-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--card-hero-side-glow);
+  pointer-events: none;
+}
+
+.card-hero-main {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.012) 52%, transparent),
+    rgba(18, 16, 14, 0.14);
+}
+
+.card-hero-side {
+  background: rgba(14, 12, 11, 0.1);
+}
+
+.card-hero-side-glow {
+  background:
+    linear-gradient(180deg, rgba(244, 239, 230, 0.04), rgba(244, 239, 230, 0.012) 60%, transparent 82%),
+    rgba(14, 12, 11, 0.08);
+}
+
+.hero-kicker {
+  color: var(--foreground);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+
+.hero-stat {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.card-chip {
+  background: var(--surface-soft);
+  border: 1px solid var(--border-soft);
+  color: var(--secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-weight: 500;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-accent:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(235, 185, 106, 0.15);
+}
+
+.meta-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+/* --- UTILITIES --- */
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
 }

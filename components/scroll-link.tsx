@@ -16,10 +16,7 @@ export function ScrollLink({
   onclick,
 }: ScrollLinkProps) {
   const isHashLink = href.startsWith("#");
-  const isExternalLink =
-    href.startsWith("http://") ||
-    href.startsWith("https://") ||
-    href.startsWith("mailto:");
+  const isExternalLink = href.startsWith("http://") || href.startsWith("https://");
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     onclick?.();

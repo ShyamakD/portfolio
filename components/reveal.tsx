@@ -26,7 +26,7 @@ export function Reveal({
       return;
     }
 
-    let frameId = window.requestAnimationFrame(() => {
+    const frameId = window.requestAnimationFrame(() => {
       setIsVisible(false);
     });
 

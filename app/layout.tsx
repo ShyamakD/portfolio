@@ -1,10 +1,22 @@
 import type { Metadata } from "next";
+import { IBM_Plex_Mono, Pixelify_Sans } from "next/font/google";
 import "./globals.css";
+
+const pixelifySans = Pixelify_Sans({
+  subsets: ["latin"],
+  variable: "--font-pixelify-sans",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-ibm-plex-mono",
+});
 
 export const metadata: Metadata = {
   title: "Shyamak Danavale",
   description:
-    "Software engineer building backend systems, AI infrastructure, and practical product experiences.",
+    "Backend engineer building habit-focused products. MSCS student at NYU and VIT graduate.",
   icons: {
     icon: [
       {
@@ -23,7 +35,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html
+      lang="en"
+      className={`${pixelifySans.variable} ${ibmPlexMono.variable} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
       </body>

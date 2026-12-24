@@ -1,32 +1,23 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Pixelify_Sans } from "next/font/google";
+import { Mukta, Yatra_One } from "next/font/google";
 import "./globals.css";
 
-const pixelifySans = Pixelify_Sans({
-  subsets: ["latin"],
-  variable: "--font-pixelify-sans",
+const yatra = Yatra_One({
+  subsets: ["latin", "devanagari"],
+  weight: "400",
+  variable: "--font-yatra",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-ibm-plex-mono",
+const mukta = Mukta({
+  subsets: ["latin", "devanagari"],
+  weight: ["400", "600", "800"],
+  variable: "--font-mukta",
 });
 
 export const metadata: Metadata = {
-  title: "Shyamak Danavale",
+  title: "Shyamak Danavale | AI and backend engineer",
   description:
-    "Backend engineer building habit-focused products. MSCS student at NYU and VIT graduate.",
-  icons: {
-    icon: [
-      {
-        url: "/favicon.png",
-        type: "image/png",
-      },
-    ],
-    shortcut: "/favicon.png",
-    apple: "/favicon.png",
-  },
+    "AI and backend engineer. I build long-horizon agents and the platforms they run on.",
 };
 
 export default function RootLayout({
@@ -37,9 +28,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${pixelifySans.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      className={`${yatra.variable} ${mukta.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col">
         {children}
       </body>
     </html>

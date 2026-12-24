@@ -1,0 +1,1083 @@
+.page {
+  --ink: #17120f;
+  --mango: #f7b51b;
+  --red: #c8210f;
+  --solkadhi: #f6c5c8;
+  --sea: #bfe3dc;
+  --kokum: #7a0f2e;
+  --asphalt: #4a4744;
+  --paper: #fff8e6;
+  --display: var(--font-yatra), serif;
+  --side: clamp(200px, 20vw, 420px);
+  --turn: 105px;
+  position: relative;
+  flex: 1;
+  overflow-x: clip;
+  background: var(--mango);
+  color: var(--ink);
+  font-family: var(--font-mukta), sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 4px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Road: drawn above section colours, below the content */
+.journey {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.journey > svg {
+  display: block;
+}
+
+.bus {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(270px, var(--side));
+  transform: translate(-200vw, 0);
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.bus > svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.boardMarathi {
+  font-family: var(--display);
+  font-size: 37px;
+}
+
+.bus [data-wheel] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.roofBoard {
+  display: none;
+}
+
+.boardEnglish {
+  font-family: var(--font-mukta), sans-serif;
+  font-size: 45px;
+  font-weight: 800;
+}
+
+.honk {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  font-family: var(--display);
+  font-size: 2.2rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--red);
+  animation: honk 1100ms ease-out both;
+}
+
+.honk small {
+  display: block;
+  font-size: 0.55em;
+  color: var(--ink);
+}
+
+@keyframes honk {
+  0% { opacity: 0; transform: translateY(24px) rotate(-8deg) scale(0.6); }
+  20%, 70% { opacity: 1; transform: rotate(-5deg); }
+  100% { opacity: 0; transform: translateY(-14px) rotate(-5deg); }
+}
+
+/* Page layout: road, work, edge */
+.leg {
+  display: grid;
+  padding-block: var(--turn);
+}
+
+.roadLeft {
+  grid-template: "road content edge" / var(--side) minmax(0, 1fr) var(--side);
+}
+
+.roadRight {
+  grid-template: "edge content road" / var(--side) minmax(0, 1fr) var(--side);
+}
+
+.lane {
+  grid-area: road;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  grid-area: content;
+  /* Full column width, so signs can be placed against the road. */
+  padding: 24px max(clamp(8px, 1.5vw, 24px), (100% - 860px) / 2);
+}
+
+.hero .leg {
+  padding-top: 0;
+}
+
+.hero .edge {
+  justify-content: space-between;
+  padding-block: 16px 60px;
+}
+
+.edge {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  grid-area: edge;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 14px;
+  min-width: 0;
+}
+
+.page h2 {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+  line-height: 1.05;
+}
+
+/* Hero */
+.hero {
+  background: var(--mango);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav {
+  display: flex;
+  gap: clamp(14px, 3vw, 40px);
+  font-weight: 600;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.milestone {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 104px;
+  overflow: hidden;
+  border: 5px solid var(--ink);
+  border-radius: 48px 48px 0 0;
+  background: var(--paper);
+  text-align: center;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.milestone span:first-child {
+  padding: 14px 4px 4px;
+  background: var(--red);
+  color: var(--paper);
+  font-size: 1.15rem;
+}
+
+.milestone span:last-child {
+  padding: 4px 4px 6px;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(170px, 30%, 256px);
+  align-items: center;
+  gap: clamp(24px, 4vw, 60px);
+  padding-top: 26px;
+}
+
+.name {
+  position: relative;
+  /* Sized by height too, so it stays on the left edge on short screens. */
+  max-width: max(300px, 74svh);
+}
+
+/* Sits in the pocket under the signature's long stroke, just above the name. */
+.name figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  line-height: 1.25;
+}
+
+.name figcaption span {
+  display: block;
+}
+
+.signature {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.intro h1 {
+  margin-top: 10px;
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.6vw, 3.3rem);
+  line-height: 1.1;
+}
+
+.intro h1 ~ p {
+  max-width: 60ch;
+  margin-top: 12px;
+  text-wrap: pretty;
+}
+
+/* Resume: a punched paper ST ticket */
+.ticket {
+  display: block;
+  rotate: 4deg;
+  transition: rotate 180ms ease-out;
+}
+
+.ticket:hover {
+  rotate: 0deg;
+}
+
+.ticketArt {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 5px 0 rgb(23 18 15 / 0.35));
+}
+
+.ticketArt text {
+  text-anchor: middle;
+  font-family: var(--font-mukta), sans-serif;
+}
+
+.ticketPrint {
+  font-weight: 600;
+}
+
+.ticketArt .ticketSerial {
+  fill: var(--ink);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.ticketArt .ticketMain {
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 400;
+}
+
+/* Entries: jobs and projects */
+.experience {
+  background: var(--sea);
+}
+
+.projects {
+  background: var(--solkadhi);
+}
+
+.skills {
+  background: var(--mango);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.link:hover {
+  color: var(--red);
+}
+
+.description {
+  margin-top: 8px;
+}
+
+.more {
+  margin-top: 8px;
+}
+
+.more summary {
+  width: fit-content;
+  padding-block: 6px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.more summary:hover {
+  color: var(--red);
+}
+
+.more p + p {
+  margin-top: 10px;
+}
+
+.entry .more ul {
+  margin-top: 0;
+}
+
+/* How I work, as four Puneri house rules. */
+.rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 30px;
+  margin-top: 24px;
+}
+
+.rules .patya {
+  max-width: none;
+  padding: 10px 16px;
+}
+
+.rules .patya:nth-child(1) {
+  rotate: -1.2deg;
+}
+
+.rules .patya:nth-child(3) {
+  rotate: 0.8deg;
+}
+
+.rules .patya:nth-child(4) {
+  rotate: -0.7deg;
+}
+
+.rules .patya p:first-child {
+  font-size: 1.35rem;
+}
+
+.pairs {
+  margin-top: 8px;
+}
+
+.pairs > div {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 4px 20px;
+  padding-block: 9px;
+  border-bottom: 2px solid rgb(23 18 15 / 0.2);
+}
+
+.pairs > div:last-child {
+  border-bottom: 0;
+}
+
+.pairs dt {
+  font-weight: 800;
+}
+
+/* Skills read down two columns. */
+.pairsWide {
+  columns: 2;
+  column-gap: clamp(24px, 3.4vw, 48px);
+}
+
+.pairsWide > div {
+  display: block;
+  break-inside: avoid;
+}
+
+.contactLead {
+  max-width: 60ch;
+  margin-top: 14px;
+}
+
+.experience,
+.projects,
+.contact {
+  scroll-margin-top: -40px;
+}
+
+.entry {
+  padding-top: 28px;
+}
+
+.entry h3 {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  line-height: 1.12;
+}
+
+.entry ul {
+  margin-top: 10px;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.entry li {
+  margin-top: 4px;
+}
+
+.stack {
+  font-weight: 600;
+  color: var(--kokum);
+}
+
+/* Round year sign, standing beside the road. */
+.stop {
+  position: absolute;
+  right: calc(var(--side) / -2 + 66px);
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  border: 5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--paper);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.lead {
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 760px;
+  margin-top: 10px;
+}
+
+.stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.stats dt {
+  line-height: 1.3;
+}
+
+.stats dd {
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--red);
+}
+
+/* The bus passes in front of the year signs but stays behind the words. */
+.experience .content {
+  z-index: auto;
+}
+
+.experience h2,
+.experience .entry > :not(.stop) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Projects, as a wall of painted posters. The open one's details sit under its row. */
+.posters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.poster button {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border: 5px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 180ms ease-out;
+}
+
+.poster button:hover {
+  transform: translateY(-5px);
+}
+
+.poster button[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.posterArt {
+  display: block;
+  width: 100%;
+  padding: 14px 10px;
+  border-bottom: 5px solid var(--ink);
+}
+
+.posterText {
+  display: block;
+  padding: 10px 14px 12px;
+  line-height: 1.35;
+}
+
+.posterName {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  line-height: 1.12;
+}
+
+.panel {
+  grid-column: 1 / -1;
+  order: var(--three);
+  padding: 16px 24px 20px;
+  border: 5px solid var(--ink);
+  background: var(--paper);
+}
+
+.panelName {
+  font-family: var(--display);
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+.panel ul {
+  margin-top: 8px;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.panel li {
+  margin-top: 4px;
+}
+
+.more summary:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: -4px;
+}
+
+.subnote {
+  max-width: 68ch;
+  margin-top: 20px;
+}
+
+/* Food and places at the screen edges */
+.stopItem {
+  position: relative;
+  /* Neighbours may overlap a little; only the drawing itself takes taps. */
+  pointer-events: none;
+}
+
+.stopItem > * {
+  pointer-events: auto;
+}
+
+.stopItem.isOpen {
+  z-index: 5;
+}
+
+.stopButton {
+  display: block;
+  width: min(300px, var(--size));
+  margin-left: var(--x);
+  cursor: pointer;
+  text-align: center;
+}
+
+.stopArt {
+  display: block;
+  rotate: var(--tilt);
+  transition: rotate 300ms ease-out;
+}
+
+.stopArt svg,
+.cardArt svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.stopButton:is(:hover, :focus-visible) .stopArt,
+.isOpen .stopArt {
+  rotate: 0deg;
+}
+
+.stopMarathi,
+.stopEnglish {
+  display: block;
+  margin-inline: -20px;
+  line-height: 1.3;
+}
+
+/* Mukta, because Yatra One splits Marathi conjuncts under lang="mr". */
+.stopMarathi {
+  margin-top: 6px;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--kokum);
+}
+
+.stopEnglish {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.card {
+  position: absolute;
+  top: 0;
+  width: 350px;
+  padding: 18px 22px;
+  border: 5px solid var(--ink);
+  background: var(--paper);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.roadLeft .card {
+  right: 100%;
+}
+
+.roadRight .card {
+  left: 100%;
+}
+
+.stopItem:last-child:not(:first-child) .card {
+  top: auto;
+  bottom: 0;
+}
+
+.cardArt {
+  display: none;
+}
+
+.cardTitle {
+  padding-right: 36px;
+  font-family: var(--display);
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.close:hover {
+  color: var(--red);
+}
+
+.tip {
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.layer {
+  transition:
+    transform 750ms cubic-bezier(0.25, 1.15, 0.4, 1),
+    opacity 300ms ease;
+}
+
+.badge {
+  font-family: var(--font-mukta), sans-serif;
+  transition: opacity 250ms ease 250ms;
+}
+
+.recipe {
+  counter-reset: layer;
+}
+
+.recipe li:last-child {
+  border-bottom: 0;
+}
+
+.recipe li {
+  position: relative;
+  padding: 10px 0 10px 46px;
+  border-bottom: 2px solid rgb(23 18 15 / 0.2);
+  line-height: 1.4;
+  counter-increment: layer;
+}
+
+.recipe li::before {
+  content: counter(layer);
+  position: absolute;
+  top: 12px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--paper);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.recipe strong,
+.recipe span {
+  display: block;
+}
+
+.recipe strong {
+  font-weight: 800;
+}
+
+.patya {
+  max-width: 400px;
+  padding: 14px 22px 12px;
+  border: 5px solid var(--red);
+  outline: 5px solid var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  rotate: 1.5deg;
+}
+
+/* Yatra One splits Marathi conjuncts under lang="mr", so signs use Mukta. */
+.patya p:first-child {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--red);
+}
+
+.patya p:last-child {
+  margin-top: 4px;
+  font-size: 1rem;
+}
+
+/* Strung across the road on two poles; the bus drives underneath. */
+.banner {
+  position: absolute;
+  top: 40%;
+  left: calc(-1 * var(--side));
+  display: grid;
+  justify-items: center;
+  width: var(--side);
+  padding-inline: 10px;
+  pointer-events: none;
+}
+
+.banner::before,
+.banner::after {
+  content: "";
+  position: absolute;
+  top: -16px;
+  bottom: -120px;
+  left: max(16px, 50% - 130px);
+  width: 9px;
+  border-radius: 5px;
+  background: var(--ink);
+}
+
+.banner::after {
+  right: max(16px, 50% - 130px);
+  left: auto;
+}
+
+.banner .patya {
+  z-index: 1;
+  max-width: 300px;
+  padding: 10px 12px;
+  rotate: -1.5deg;
+}
+
+.banner .patya p:first-child {
+  font-size: 1.3rem;
+  line-height: 1.35;
+}
+
+/* Contact and last stop */
+.contact {
+  background: var(--sea);
+}
+
+.contact .leg {
+  padding-bottom: 30px;
+}
+
+.contactRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  margin-block: 24px 40px;
+}
+
+.links {
+  display: grid;
+  gap: 6px;
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.25;
+}
+
+.links a:hover {
+  color: var(--red);
+}
+
+@media (max-width: 1100px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr) 170px;
+  }
+
+  .posters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel {
+    order: var(--two);
+  }
+}
+
+/* Phones: narrow road, and the edge items tuck in below each section. */
+@media (max-width: 760px) {
+  .page {
+    --side: 78px;
+    --turn: 62px;
+    font-size: 1.0625rem;
+  }
+
+  .roadLeft {
+    grid-template: "road content" auto "road edge" auto / var(--side) minmax(0, 1fr);
+  }
+
+  .roadRight {
+    grid-template: "content road" auto "edge road" auto / minmax(0, 1fr) var(--side);
+  }
+
+  .content {
+    padding: 16px 10px;
+  }
+
+  .top {
+    align-items: flex-start;
+  }
+
+  .nav {
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+    padding-top: 10px;
+    font-size: 0.92rem;
+  }
+
+  .milestone {
+    width: 78px;
+    border-width: 4px;
+    font-size: 0.85rem;
+  }
+
+  .milestone span:first-child {
+    padding-top: 8px;
+    font-size: 0.9rem;
+  }
+
+  .top .milestone {
+    display: none;
+  }
+
+  .intro,
+  .rules,
+  .pairs > div,
+  .posters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ticket {
+    width: 210px;
+    margin-inline: auto;
+  }
+
+  .stop {
+    position: static;
+    float: right;
+    width: 58px;
+    height: 58px;
+    margin-left: 10px;
+    border-width: 4px;
+    font-size: 1rem;
+  }
+
+  .stats {
+    clear: both;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .pairsWide {
+    columns: 1;
+  }
+
+  .posters {
+    gap: 12px;
+  }
+
+  .poster button {
+    flex-direction: row;
+    border-width: 4px;
+  }
+
+  .posterArt {
+    flex: 0 0 104px;
+    width: 104px;
+    padding: 6px;
+    border-right: 4px solid var(--ink);
+    border-bottom: 0;
+  }
+
+  .posterText {
+    align-self: center;
+    padding: 8px 10px;
+    font-size: 0.95rem;
+  }
+
+  .posterName {
+    font-size: 1.25rem;
+  }
+
+  .panel {
+    order: var(--one);
+    padding: 12px 14px 16px;
+    border-width: 4px;
+  }
+
+  /* The road is too narrow here, so the sign stands beside it. */
+  .banner {
+    position: static;
+    width: auto;
+    margin-top: 28px;
+    padding: 0;
+  }
+
+  .banner::before,
+  .banner::after {
+    content: none;
+  }
+
+  .patya p:first-child {
+    font-size: 1.25rem;
+  }
+
+  .hero .edge {
+    justify-content: space-between;
+    padding-block: 18px 10px;
+  }
+
+  .bus {
+    width: 78px;
+  }
+
+  .roofBoard {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    display: block;
+    padding: 2px 5px 0;
+    border: 3px solid var(--ink);
+    background: var(--paper);
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.3;
+    white-space: nowrap;
+    translate: -50% 3px;
+  }
+
+  .honk {
+    left: 0;
+    font-size: 1.3rem;
+  }
+
+  .edge {
+    flex-flow: row wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px 6px;
+    padding: 18px 6px 10px;
+  }
+
+  .stopItem {
+    flex: 0 0 47%;
+  }
+
+  .stopItem:nth-child(even) {
+    margin-top: 34px;
+  }
+
+  .stopItem:nth-child(3) {
+    margin-top: -22px;
+  }
+
+  .stopItem:nth-child(3):last-child {
+    margin-left: 22%;
+  }
+
+  .stopButton {
+    width: calc(var(--size) + 24%);
+    margin-inline: auto;
+  }
+
+  .stopMarathi {
+    font-size: 1.05rem;
+  }
+
+  .stopEnglish {
+    font-size: 0.85rem;
+  }
+
+  .roadLeft .card,
+  .roadRight .card,
+  .stopItem:last-child:not(:first-child) .card {
+    position: fixed;
+    inset: auto 10px 10px;
+    width: auto;
+    max-height: 82svh;
+    overflow-y: auto;
+  }
+
+  .cardArt {
+    display: block;
+    width: 190px;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer,
+  .stopArt,
+  .ticket {
+    transition: none;
+  }
+}

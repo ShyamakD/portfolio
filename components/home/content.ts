@@ -32,7 +32,7 @@ export const jobs: Job[] = [
     company: "Centh AI",
     role: "AI Engineering Intern, founding team",
     period: "Sep 2026 to present · New York",
-    lead: "I head the onboarding, compliance and credentialing side of the business.",
+    lead: "I lead the onboarding, compliance and credentialing side of the business.",
     summary: "I joined as the third engineer and now work across product, platform and client delivery.",
     stats: [
       ["~50% → 98%", "document classification accuracy"],
@@ -219,10 +219,10 @@ export const skills: [string, string][] = [
   ["Languages", "Go, TypeScript, JavaScript, Python, Java, SQL, C++, HTML, CSS"],
   ["AI", "Long-Horizon Agents, Agentic Workflows, Agent Memory, Human-in-the-Loop Systems, LLM Evaluation, LLM-as-Judge, Structured Extraction, Prompt Engineering, Claude, Gemini, OpenAI, Vercel AI SDK"],
   ["Backend and Systems", "REST APIs, Webhooks, Event-Driven Architecture, Microservices, Background Jobs, Idempotency, OAuth 2.0, Audit Logging"],
-  ["Data", "PostgreSQL, MongoDB, Redis, Schema Design, Multi-Tenancy, Row-Level Security, Event Sourcing"],
+  ["Data", "PostgreSQL, MongoDB, Redis, Schema Design, Multi-Tenancy, Row-Level Security, Event Sourcing, PySpark, Dataproc"],
   ["Frontend", "React, Next.js, Astro, Node.js, Express, Bun, Tailwind CSS, Radix UI, Zustand"],
   ["Cloud and Tooling", "Google Cloud Run, Cloud Storage, Docker, Supabase, Vercel, GitHub Actions, Vitest, Jest, PyTest"],
-  ["Data and Chain", "PySpark, Dataproc, Solidity, Hardhat"],
+  ["Blockchain", "Solidity, Hardhat"],
 ];
 
 export const education: [string, string][] = [

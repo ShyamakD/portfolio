@@ -192,10 +192,9 @@ export default function Home() {
           <div className={styles.rules}>
             {principles.map(({ marathi, title, text }) => (
               <div key={title} className={styles.patya}>
+                <h3>{title}</h3>
                 <p lang="mr">{marathi}</p>
-                <p>
-                  <strong>{title}</strong> {text}
-                </p>
+                <p>{text}</p>
               </div>
             ))}
           </div>

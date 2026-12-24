@@ -370,8 +370,18 @@
   rotate: -0.7deg;
 }
 
-.rules .patya p:first-child {
-  font-size: 1.35rem;
+/* English leads here so the principles can be skimmed. */
+.rules h3 {
+  font-family: var(--display);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--red);
+}
+
+.rules p[lang="mr"] {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .pairs {
